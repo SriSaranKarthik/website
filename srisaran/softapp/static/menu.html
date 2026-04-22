@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — Le Pavillon du Futboll</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .menu-filters {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 2.5rem 2rem;
+      background: var(--dark);
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid rgba(201,168,76,0.25);
+      background: transparent;
+      color: var(--cream2);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 2px;
+      background: var(--black);
+      padding: 2px;
+    }
+
+    .no-img-placeholder {
+      width: 100%;
+      height: 65%;
+      background: var(--dark3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .menu-item-card {
+      background: var(--dark2);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+    .menu-item-card:hover { transform: scale(1.01); z-index: 2; }
+    .menu-item-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.4s;
+      filter: brightness(0.85) saturate(1.1);
+    }
+    .menu-item-card:hover img { transform: scale(1.08); filter: brightness(0.7) saturate(1.3); }
+    .menu-item-card .card-body { padding: 1.5rem 1.5rem 2rem; background: var(--dark2); flex: 1; position: relative; }
+    .menu-item-card .card-body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 1.5rem; right: 1.5rem;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.35;
+    }
+    .menu-item-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+    .menu-item-card p {
+      font-size: 0.7rem;
+      color: var(--cream2);
+      opacity: 0.65;
+      line-height: 1.75;
+    }
+    .price-tag {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-top: 0.8rem;
+      display: block;
+    }
+    .category-chip {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      font-size: 0.5rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+    }
+    .chip-main   { background: rgba(192,57,43,0.9);  color: #fff; }
+    .chip-pasta  { background: rgba(26,138,123,0.9);  color: #fff; }
+    .chip-salad  { background: rgba(46,125,50,0.9);   color: #fff; }
+    .chip-grill  { background: rgba(201,168,76,0.9);  color: #000; }
+    .chip-pizza  { background: rgba(230,81,0,0.9);    color: #fff; }
+    .chip-sushi  { background: rgba(38,50,56,0.9);    color: #fff; border: 1px solid rgba(201,168,76,0.3); }
+    .chip-dessert{ background: rgba(136,14,79,0.9);   color: #fff; }
+    .chip-soup   { background: rgba(183,28,28,0.9);   color: #fff; }
+    .chip-sandwich{background: rgba(62,39,35,0.9);    color: #fff; border: 1px solid rgba(201,168,76,0.3); }
+    .chip-taco   { background: rgba(245,127,23,0.9);  color: #000; }
+    .chip-ice    { background: rgba(3,169,244,0.9);   color: #fff; }
+    .chip-fish   { background: rgba(1,87,155,0.9);    color: #fff; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-brand">Le Pavillon</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="admin.html">Team</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="content-hero no-img">
+    <div class="content-hero-inner">
+      <div class="eyebrow">Curated for You</div>
+      <h1>Our Menu</h1>
+    </div>
+  </section>
+
+  <div class="menu-filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="main">Mains</button>
+    <button class="filter-btn" data-filter="pasta">Pasta</button>
+    <button class="filter-btn" data-filter="grill">Grill</button>
+    <button class="filter-btn" data-filter="salad">Salads</button>
+    <button class="filter-btn" data-filter="dessert">Desserts</button>
+    <button class="filter-btn" data-filter="soup">Soup</button>
+  </div>
+
+  <section class="menu-grid" id="menuGrid">
+
+    <div class="menu-item-card" data-category="main">
+      <div class="no-img-placeholder">🍔</div>
+      <span class="category-chip chip-main">Main</span>
+      <div class="card-body">
+        <h3>Classic Burger</h3>
+        <p>Juicy chicken patty with fresh toppings, served with golden fries and house sauce.</p>
+        <span class="price-tag">$12</span>
+      </div>
+    </div>
+
+    <div class="menu-item-card" data-category="pasta">
+      <div class="no-img-placeholder">🍝</div>
+      <span class="category-chip chip-pasta">Pasta</span>
+      <div class="card-body">
+        <h3>Carbonara Pasta</h3>
+        <p>Creamy Roman-style sauce with pancetta, aged Pecorino, and fresh cracked pepper.</p>
+        <span class="price-tag">$15</span>
+      </div>
+    </div>
+
+    <div class="menu-item-card" data-category="salad">
+      <div class="no-img-placeholder">🥗</div>
+      <span class="category-chip chip-salad">Salad</span>
+      <div class="card-body">
+        <h3>Caesar Salad</h3>
+        <p>Crisp romaine hearts with house-made Caesar dressing, parmesan, and sourdough croutons.</p>
+        <span class="price-tag">$8</span>
+      </div>
+    </div>
+
+    <div class="menu-item-card" data-category="grill">
+      <div class="no-img-placeholder">🍗</div>
+      <span class="category-chip chip-grill">Grill</span>
+      <div class="card-body">
+        <h3>Grilled Chicken</h3>
+        <p>Juicy free-range chicken cooked with fresh herb butter, lemon zest, and garlic confit.</p>
+        <span class="price-tag">$25</span>
+      </div>
+    </div>
+
+    <div class="menu-item-card" data-category="main">
+      <div class="no-img-placeholder">🍕</div>
+      <span class="category-chip chip-pizza">Pizza</span>
+      <div class="card-body">
+        <h3>Margherita Pizza</h3>
+        <p>Fresh buffalo mozzarella and San Marzano tomato on a thin stone-baked crust with basil.</p>
+        <span class="price-tag">$14</span>
+      </div>
+    </div>
+
+    <div class="menu-item-card" data-category="main">
+      <div class="no-img-placeholder">🍣</div>
+      <span class="category-chip chip-sushi">Sushi</span>
+      <div class="card-body">
+        <h3>California Roll</h3>
+        <p>Imitation crab, creamy avocado, and crisp cucumber wrapped in seasoned sushi rice.</p>
+        <span class="price-tag">$18</span>
+      </div>
+    </div>
+
+    <div class="menu-item-card" data-category="dessert">
+      <div class="no-img-placeholder">🍫</div>
+      <span class="category-chip chip-dessert">Dessert</span>
+      <div class="card-body">
+        <h3>Chocolate Lava Cake</h3>
+        <p>Warm dark chocolate cake with a flowing molten center, served with vanilla bean ice cream.</p>
+        <span class="price-tag">$9</span>
+      </div>
+    </div>
+
+    <div class="menu-item-card" data-category="soup">
+      <div class="no-img-placeholder">🍲</div>
+      <span class="category-chip chip-soup">Soup</span>
+      <div class="card-body">
+        <h3>Tomato Basil Soup</h3>
+        <p>Hearty slow-roasted tomato blend with fresh basil, served with a toasted brioche soldiers.</p>
+        <span class="price-tag">$6</span>
+      </div>
+    </div>
+
+    <div class="menu-item-card" data-category="main">
+      <div class="no-img-placeholder">🥪</div>
+      <span class="category-chip chip-sandwich">Sandwich</span>
+      <div class="card-body">
+        <h3>Turkey Club Sandwich</h3>
+        <p>Layered sliced turkey, smoked bacon, crisp lettuce, tomato, and house aioli on sourdough.</p>
+        <span class="price-tag">$10</span>
+      </div>
+    </div>
+
+    <div class="menu-item-card" data-category="main">
+      <div class="no-img-placeholder">🌮</div>
+      <span class="category-chip chip-taco">Taco</span>
+      <div class="card-body">
+        <h3>Spiced Chicken Taco</h3>
+        <p>Cumin-spiced pulled chicken, pickled jalapeño, and chipotle crema in warm soft tortillas.</p>
+        <span class="price-tag">$11</span>
+      </div>
+    </div>
+
+    <div class="menu-item-card" data-category="dessert">
+      <div class="no-img-placeholder">🍨</div>
+      <span class="category-chip chip-ice">Dessert</span>
+      <div class="card-body">
+        <h3>Vanilla Sundae</h3>
+        <p>Three scoops of Madagascar vanilla ice cream with warm caramel, whipped cream, and wafer.</p>
+        <span class="price-tag">$7</span>
+      </div>
+    </div>
+
+    <div class="menu-item-card" data-category="grill">
+      <div class="no-img-placeholder">🐟</div>
+      <span class="category-chip chip-fish">Grill</span>
+      <div class="card-body">
+        <h3>Grilled Salmon</h3>
+        <p>Atlantic salmon fillet with lemon-herb crust, served with asparagus and saffron beurre blanc.</p>
+        <span class="price-tag">$22</span>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <div class="footer-brand">Le Pavillon du Futboll</div>
+    <div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="admin.html">Team</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <p>K. SRISARAN KARTHIK · 212224230275</p>
+  </footer>
+
+  <script>
+    // Filter logic
+    const btns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.menu-item-card');
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? 'flex' : 'none';
+          card.style.animation = match ? 'pageFadeIn 0.4s ease both' : '';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

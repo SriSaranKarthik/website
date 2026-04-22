@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team — Le Pavillon du Futboll</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .team-section {
+      padding: 5rem 3rem 7rem;
+      background: var(--dark);
+    }
+
+    .team-intro {
+      max-width: 600px;
+      margin: 0 auto 5rem;
+      text-align: center;
+    }
+    .team-intro .eyebrow {
+      font-size: 0.62rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .team-intro .eyebrow::before,
+    .team-intro .eyebrow::after {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+    .team-intro h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .team-intro h2 em { font-style: italic; color: var(--gold); }
+    .team-intro p {
+      font-size: 0.75rem;
+      color: var(--cream2);
+      opacity: 0.6;
+      line-height: 2;
+      letter-spacing: 0.04em;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2px;
+      background: var(--black);
+    }
+
+    .admin-card {
+      background: var(--dark2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: none;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .admin-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+      z-index: 2;
+    }
+    .admin-card:hover::before { transform: scaleX(1); }
+
+    .admin-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .admin-card img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: top;
+      filter: grayscale(40%) brightness(0.85);
+      transition: all 0.6s ease;
+      display: block;
+    }
+    .admin-card:hover img {
+      filter: grayscale(0%) brightness(0.95);
+      transform: scale(1.04);
+    }
+
+    .admin-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(13,13,13,0.95) 100%);
+    }
+
+    .admin-number {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(201,168,76,0.2);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .admin-card .card-body {
+      padding: 1.8rem 2rem 2.2rem;
+      background: var(--dark2);
+    }
+    .admin-card .card-body::before { display: none; }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.52rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      padding: 0.22rem 0.8rem;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+    }
+    /* Color-coded roles */
+    .badge-ceo     { background: var(--gold); }
+    .badge-manager { background: #1a8a7b; color: #fff; }
+    .badge-chef    { background: #c0392b; color: #fff; }
+    .badge-waiter  { background: #7c4dbc; color: #fff; }
+    .badge-finance { background: #1a5276; color: #fff; }
+    .badge-maint   { background: #4a235a; color: #fff; }
+
+    .admin-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+      line-height: 1.1;
+    }
+    .admin-card p {
+      font-size: 0.7rem;
+      color: var(--cream2);
+      opacity: 0.6;
+      line-height: 1.8;
+      letter-spacing: 0.04em;
+    }
+
+    .admin-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+    .placeholder-ceo     { background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(8,8,8,1)); }
+    .placeholder-manager { background: linear-gradient(135deg, rgba(26,138,123,0.15), rgba(8,8,8,1)); }
+    .placeholder-chef    { background: linear-gradient(135deg, rgba(192,57,43,0.15), rgba(8,8,8,1)); }
+    .placeholder-waiter  { background: linear-gradient(135deg, rgba(124,77,188,0.15), rgba(8,8,8,1)); }
+    .placeholder-finance { background: linear-gradient(135deg, rgba(26,82,118,0.15), rgba(8,8,8,1)); }
+    .placeholder-maint   { background: linear-gradient(135deg, rgba(74,35,90,0.15), rgba(8,8,8,1)); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-brand">Le Pavillon</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="admin.html" class="active">Team</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="content-hero no-img">
+    <div class="content-hero-inner">
+      <div class="eyebrow">Meet the People</div>
+      <h1>Our Team</h1>
+    </div>
+  </section>
+
+  <section class="team-section page-fade">
+    <div class="team-intro">
+      <div class="eyebrow">The Visionaries</div>
+      <h2>Passion on <em>Every Plate</em></h2>
+      <p>Behind every extraordinary dining experience is an extraordinary team. Our crew brings together decades of expertise, passion, and a relentless pursuit of culinary perfection.</p>
+    </div>
+
+    <div class="team-grid">
+
+      <div class="admin-card">
+        <div class="admin-img-wrap">
+          <div class="admin-placeholder placeholder-ceo">👨‍💼</div>
+          <div class="admin-img-overlay"></div>
+          <div class="admin-number">01</div>
+        </div>
+        <div class="card-body">
+          <span class="role-badge badge-ceo">Chief Executive Officer</span>
+          <h3>SriSaran Karthik</h3>
+          <p>Visionary leader and founder. SriSaran built Le Pavillon from the ground up, driven by a passion for connecting people through extraordinary food and unforgettable experiences.</p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-img-wrap">
+          <div class="admin-placeholder placeholder-manager">🌟</div>
+          <div class="admin-img-overlay"></div>
+          <div class="admin-number">02</div>
+        </div>
+        <div class="card-body">
+          <span class="role-badge badge-manager">General Manager</span>
+          <h3>Leo Messi</h3>
+          <p>With the same precision that made him a legend on the field, Leo orchestrates the seamless operation of every department, ensuring every guest leaves with a story to tell.</p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-img-wrap">
+          <div class="admin-placeholder placeholder-chef">👨‍🍳</div>
+          <div class="admin-img-overlay"></div>
+          <div class="admin-number">03</div>
+        </div>
+        <div class="card-body">
+          <span class="role-badge badge-chef">Head Chef</span>
+          <h3>Kylian Mbappé</h3>
+          <p>As fast in the kitchen as on the pitch, Kylian brings explosive creativity to every dish. His philosophy is simple: only the finest ingredients, treated with the utmost respect.</p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-img-wrap">
+          <div class="admin-placeholder placeholder-waiter">🤵</div>
+          <div class="admin-img-overlay"></div>
+          <div class="admin-number">04</div>
+        </div>
+        <div class="card-body">
+          <span class="role-badge badge-waiter">Waitstaff Supervisor</span>
+          <h3>Cristiano Ronaldo</h3>
+          <p>CR7 brings his legendary work ethic and drive for perfection to every guest interaction. Under his leadership, our service team has won multiple hospitality excellence awards.</p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-img-wrap">
+          <div class="admin-placeholder placeholder-finance">📊</div>
+          <div class="admin-img-overlay"></div>
+          <div class="admin-number">05</div>
+        </div>
+        <div class="card-body">
+          <span class="role-badge badge-finance">Accounts Manager</span>
+          <h3>Pep Guardiola</h3>
+          <p>Tactically brilliant both on and off the field, Pep oversees all financial strategy with the same analytical precision that made him the world's most celebrated coach.</p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-img-wrap">
+          <div class="admin-placeholder placeholder-maint">🔧</div>
+          <div class="admin-img-overlay"></div>
+          <div class="admin-number">06</div>
+        </div>
+        <div class="card-body">
+          <span class="role-badge badge-maint">Maintenance Manager</span>
+          <h3>Neymar JR</h3>
+          <p>Neymar's flair for style extends beyond the pitch — he ensures that Le Pavillon's facilities are not just functional but impeccably elegant and always in pristine condition.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">Le Pavillon du Futboll</div>
+    <div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="admin.html">Team</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <p>K. SRISARAN KARTHIK · 212224230275</p>
+  </footer>
+
+</body>
+</html>
