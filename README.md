@@ -1472,15 +1472,11 @@ Contact.html
 
 ```
 # OUTPUT:
-![alt text](fwadexp6ss1.jpg)
-![alt text](fwadexp6ss2.jpg)
-![alt text](fwadexp6ss3.jpg)
-![alt text](fwadexp6ss4.jpg)
-![alt text](fwadexp6ss5.jpg)
-![alt text](fwadexp6ss6.jpg)
-![alt text](fwadexp6ss7.jpg)
-![alt text](fwadexp6ss8.jpg)
-![alt text](fwadexp6ss9.jpg)
-![alt text](fwadexp6ss10.jpg)
+![alt text](fwadexp5ss1.png)
+![alt text](<Screenshot 2026-12-07 102220.png>)
+![alt text](<Screenshot 2026-12-07 102242.png>)
+![alt text](<Screenshot 2026-12-07 102253.png>)
+![alt text](<Screenshot 2026-12-07 102310.png>)
+![alt text](<Screenshot 2026-12-07 102329.png>)
 # RESULT:
 The program for designing software company website using HTML and CSS is completed successfully.
